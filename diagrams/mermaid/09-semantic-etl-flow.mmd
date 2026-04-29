@@ -1,0 +1,5 @@
+flowchart LR
+    Raw["Raw CRM Record\ncust_no, name, gender_cd"] --> Clean["CleanCustomer\nCustomerId, FullName, Gender"]
+    Clean --> Profile["CustomerProfile\nSegment, IsHighValue"]
+    Profile --> Triples["RDF Triples\ncrm:Customer_1001 ..."]
+    Triples --> Graph["Knowledge Graph"]

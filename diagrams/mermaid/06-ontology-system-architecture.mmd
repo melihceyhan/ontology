@@ -1,0 +1,17 @@
+flowchart TB
+    User["Kullanıcı Katmanı\nGlossary, Editor, UI"]
+    Api["API / Erişim Katmanı\nSPARQL, REST, GraphQL, ODBC"]
+    Semantic["Semantik İşleme\nReasoner, SHACL, Rule Engine"]
+    Store["Depolama\nTriple Store, RDF/OWL, Knowledge Graph"]
+    Mapping["Haritalama\nR2RML, RML, Ontop"]
+    Governance["Yönetim\nVersioning, Governance, Audit"]
+    Sources["Kaynak Sistemler\nCRM, ERP, IoT, API"]
+
+    User --> Api
+    Api --> Semantic
+    Semantic --> Store
+    Mapping --> Store
+    Sources --> Mapping
+    Governance -. politika .-> User
+    Governance -. kalite .-> Semantic
+    Governance -. iz .-> Store

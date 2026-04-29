@@ -1,0 +1,7 @@
+flowchart LR
+    RealWorld["Real World\nCustomer, Order, Product"] --> Ontology["Ontology\nConcepts and relationships"]
+    SourceData["Source Data\nCRM, ERP, files, APIs"] --> ETL["ETL\nClean, transform, validate"]
+    Ontology --> SemanticRules["Semantic Rules\nOWL, SHACL, Reasoning"]
+    ETL --> KnowledgeGraph["Knowledge Graph\nRDF Triple / Instance"]
+    SemanticRules --> KnowledgeGraph
+    KnowledgeGraph --> Consumers["Consumers\nBI, API, AI, RAG"]

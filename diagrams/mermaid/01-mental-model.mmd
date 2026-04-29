@@ -1,0 +1,7 @@
+flowchart LR
+    RealWorld["Gerçek Dünya\nMüşteri, Sipariş, Ürün"] --> Ontology["Ontoloji\nKavramlar ve ilişkiler"]
+    SourceData["Kaynak Veriler\nCRM, ERP, dosya, API"] --> ETL["ETL\nTemizleme, dönüştürme, doğrulama"]
+    Ontology --> SemanticRules["Semantik Kurallar\nOWL, SHACL, Reasoning"]
+    ETL --> KnowledgeGraph["Knowledge Graph\nRDF Triple / Instance"]
+    SemanticRules --> KnowledgeGraph
+    KnowledgeGraph --> Consumers["Tüketiciler\nBI, API, AI, RAG"]

@@ -1,0 +1,17 @@
+flowchart TB
+    User["User Layer\nGlossary, Editor, UI"]
+    Api["API / Access Layer\nSPARQL, REST, GraphQL, ODBC"]
+    Semantic["Semantic Processing\nReasoner, SHACL, Rule Engine"]
+    Store["Storage\nTriple Store, RDF/OWL, Knowledge Graph"]
+    Mapping["Mapping\nR2RML, RML, Ontop"]
+    Governance["Governance\nVersioning, Governance, Audit"]
+    Sources["Source Systems\nCRM, ERP, IoT, API"]
+
+    User --> Api
+    Api --> Semantic
+    Semantic --> Store
+    Mapping --> Store
+    Sources --> Mapping
+    Governance -. policy .-> User
+    Governance -. quality .-> Semantic
+    Governance -. audit .-> Store

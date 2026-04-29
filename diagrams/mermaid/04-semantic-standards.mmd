@@ -1,0 +1,15 @@
+flowchart TB
+    RDF["RDF\nVeriyi triple olarak ifade eder"]
+    RDFS["RDFS\nSınıf ve property hiyerarşisi verir"]
+    OWL["OWL\nMantıksal kurallar ve çıkarım sağlar"]
+    SKOS["SKOS\nTaksonomi ve kontrollü sözlükleri modeller"]
+    SHACL["SHACL\nVeri geçerli mi diye kontrol eder"]
+    SPARQL["SPARQL\nGraf üzerinde sorgu çalıştırır"]
+    Mapping["R2RML / Ontop\nTabloyu RDF grafına bağlar"]
+
+    RDF --> RDFS
+    RDFS --> OWL
+    RDF --> SKOS
+    RDF --> SHACL
+    RDF --> SPARQL
+    Mapping --> RDF

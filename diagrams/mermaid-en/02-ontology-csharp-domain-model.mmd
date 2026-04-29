@@ -1,0 +1,18 @@
+classDiagram
+    class Customer {
+        +string Id
+        +string FullName
+        +CustomerSegment Segment
+        +List~Order~ Orders
+    }
+    class Order {
+        +string Id
+        +DateTime OrderDate
+        +decimal TotalAmount
+    }
+    class CustomerSegment {
+        +string Code
+        +string Name
+    }
+    Customer "1" --> "*" Order : places
+    Customer "*" --> "1" CustomerSegment : belongsTo

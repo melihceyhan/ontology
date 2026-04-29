@@ -1,0 +1,12 @@
+flowchart LR
+    Source["CRM.Customer"] --> CDC["CDC Event"]
+    CDC --> Bronze["Bronze Raw"]
+    Bronze --> Silver["Silver Clean"]
+    Silver --> Gold["Gold CustomerProfile"]
+    Gold --> KG["crm:Customer_1001"]
+    KG --> Query["SPARQL / BI / AI"]
+
+    Source -. metadata .-> Meta["Metadata Catalog"]
+    Silver -. transform .-> Meta
+    Gold -. business_rule .-> Meta
+    KG -. semantic_mapping .-> Meta

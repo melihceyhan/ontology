@@ -1,0 +1,15 @@
+flowchart TB
+    RDF["RDF\nRepresents data as triples"]
+    RDFS["RDFS\nDefines class and property hierarchies"]
+    OWL["OWL\nAdds logical rules and inference"]
+    SKOS["SKOS\nModels taxonomies and controlled vocabularies"]
+    SHACL["SHACL\nValidates graph data"]
+    SPARQL["SPARQL\nQueries the graph"]
+    Mapping["R2RML / Ontop\nMaps tables to RDF graphs"]
+
+    RDF --> RDFS
+    RDFS --> OWL
+    RDF --> SKOS
+    RDF --> SHACL
+    RDF --> SPARQL
+    Mapping --> RDF
